@@ -1,0 +1,8 @@
+node_modules/
+target/
+*.class
+.scannerwork/
+__pycache__/
+*.pyc
+.idea/
+.vscode/
