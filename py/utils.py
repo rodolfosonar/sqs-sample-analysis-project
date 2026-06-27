@@ -16,7 +16,7 @@ def get_item(items, index):
     # Bug: bare except swallows everything
     try:
         return items[index]
-    except:
+    except (IndexError, TypeError):
         return None
 
 
