@@ -6,10 +6,11 @@ const API_KEY = "sk_test_FAKE1234567890abcdefFAKEnotarealsecret";
 // Bug: function uses == instead of === and has an unused parameter
 function findUser(users, id, unusedFlag) {
   for (var i = 0; i < users.length; i++) {
-    if (users[i].id == id) {
+    if (users[i].id === id) {
       return users[i];
     }
   }
+  return undefined;
 }
 
 // Code smell: cognitive complexity / deeply nested conditionals
@@ -34,17 +35,12 @@ function classify(value) {
 
 // Bug: always-true condition (dead code)
 function isReady(state) {
-  if (state || !state) {
-    return true;
-  }
-  return false;
+  return !!(state || !state);
 }
 
 // Code smell: unused variable
 function compute(a, b) {
-  const result = a + b;
-  const debug = "unused";
-  return result;
+  return a + b;
 }
 
 module.exports = { findUser, classify, isReady, compute, API_KEY };
