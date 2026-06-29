@@ -4,7 +4,7 @@ import os  # Code smell: unused import
 
 
 # Code smell: hardcoded password-like string (fake)
-DB_PASSWORD = "P@ssw0rd_FAKE_not_a_real_secret_123"
+DB_PASSWORD = os.getenv("DB_PASSWORD")
 
 
 def divide(a, b):
@@ -40,5 +40,4 @@ def grade(score):
 
 
 def unused_function():
-    x = 42  # Code smell: assigned but never used
     return None
